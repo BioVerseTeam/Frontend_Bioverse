@@ -280,7 +280,7 @@ async function handleLearningExport(event) {
   status.textContent = 'Đang chuẩn bị dữ liệu của toàn bộ người dùng ngoài admin…';
   try {
     await downloadLearningExport();
-    status.textContent = 'Đã bắt đầu tải file ZIP. Giải nén để mở các bảng CSV bằng Excel.';
+    status.textContent = 'Đã bắt đầu tải file Excel (.xlsx), gồm các sheet tổng quan, lịch sử làm bài và chi tiết câu trả lời.';
     showToast('Đã xuất dữ liệu học của toàn bộ người dùng ngoài admin.', 'success');
   } catch (error) {
     status.textContent = error.message || 'Không xuất được dữ liệu học. Hãy thử lại.';
@@ -288,6 +288,6 @@ async function handleLearningExport(event) {
   } finally {
     button.disabled = false;
     button.removeAttribute('aria-busy');
-    label.textContent = 'Xuất dữ liệu học';
+    label.textContent = 'Xuất Excel dữ liệu học';
   }
 }
