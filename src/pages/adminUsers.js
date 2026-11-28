@@ -7,7 +7,7 @@ import { setupNavbarAuth } from '../utils/authNavbar.js';
 import { requireAdmin } from '../utils/adminGuard.js';
 import { AuthService } from '../features/auth/authService.js';
 import { confirmModal, showToast } from '../components/modal.js';
-import { listAdminUsers, updateAdminUser } from '../api/adminUserApi.js';
+import { listAdminUsers, updateAdminUser, downloadLearningExport } from '../api/adminUserApi.js';
 import { listAdminRoles } from '../api/adminRoleApi.js';
 
 const state = {
@@ -30,6 +30,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     message: 'Chỉ ADMIN mới xem và chỉnh người dùng được.'
   })) return;
 
+  document.getElementById('admin-learning-export')?.addEventListener('click', handleLearningExport);
   applyDeskLink();
   bindSearch();
   bindStatusFilters();
@@ -266,4 +267,27 @@ function escapeHtml(value) {
 
 function escapeAttr(value) {
   return escapeHtml(value);
+}
+
+async function handleLearningExport(event) {
+  const button = event.currentTarget;
+  if (button.disabled) return;
+  const label = button.querySelector('[data-export-label]');
+  const status = document.getElementById('admin-learning-export-status');
+  button.disabled = true;
+  button.setAttribute('aria-busy', 'true');
+  label.textContent = 'Đang xuất dữ liệu…';
+  status.textContent = 'Đang chuẩn bị dữ liệu của toàn bộ người dùng ngoài admin…';
+  try {
+    await downloadLearningExport();
+    status.textContent = 'Đã bắt đầu tải file ZIP. Giải nén để mở các bảng CSV bằng Excel.';
+    showToast('Đã xuất dữ liệu học của toàn bộ người dùng ngoài admin.', 'success');
+  } catch (error) {
+    status.textContent = error.message || 'Không xuất được dữ liệu học. Hãy thử lại.';
+    showToast(status.textContent, 'error');
+  } finally {
+    button.disabled = false;
+    button.removeAttribute('aria-busy');
+    label.textContent = 'Xuất dữ liệu học';
+  }
 }

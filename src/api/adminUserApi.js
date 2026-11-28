@@ -87,3 +87,34 @@ export async function updateAdminUser(id, payload) {
     body: JSON.stringify(payload)
   });
 }
+
+/** Download every non-admin user's learning records, independent of list filters. */
+export async function downloadLearningExport() {
+  const response = await authFetch(`${ADMIN_USERS}/learning-export`, {
+    headers: { Accept: 'application/zip' },
+    cache: 'no-store'
+  });
+  if (!response.ok) {
+    await parseApiResponse(response);
+    throw new Error('Không xuất được dữ liệu học. Hãy thử lại.');
+  }
+  if (!response.headers.get('Content-Type')?.includes('application/zip')) {
+    throw new Error('Máy chủ chưa trả về file dữ liệu học. Hãy thử lại sau.');
+  }
+  const blob = await response.blob();
+  if (!blob.size) throw new Error('File dữ liệu học bị trống. Hãy thử lại.');
+  const disposition = response.headers.get('Content-Disposition') || '';
+  const filename = disposition.match(/filename="(BioVerse_Learning_[\d_]+\.zip)"/)?.[1]
+    || `BioVerse_Learning_${new Date().toISOString().slice(0, 10)}.zip`;
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = filename;
+  document.body.appendChild(link);
+  try {
+    link.click();
+  } finally {
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 60000);
+  }
+}

@@ -61,8 +61,19 @@
 
         <div id="admin-workspace" hidden>
           <div class="relative bg-white sketch-border p-5 md:p-7 mb-5">
-            <h1 class="font-['Epilogue'] text-[28px] md:text-[36px] font-extrabold tracking-tight leading-none mb-3">Người dùng</h1>
-            <p class="font-['Be_Vietnam_Pro'] text-[#5b403e] text-[15px]">Tìm học sinh, gán vai trò có sẵn, tạm khóa nếu cần. Tạo hoặc xóa vai trò nằm ở mục Vai trò.</p>
+            <div class="flex flex-col md:flex-row md:items-start md:justify-between gap-5">
+              <div>
+                <h1 class="font-['Epilogue'] text-[28px] md:text-[36px] font-extrabold tracking-tight leading-none mb-3">Người dùng</h1>
+                <p class="font-['Be_Vietnam_Pro'] text-[#5b403e] text-[15px]">Tìm học sinh, gán vai trò có sẵn, tạm khóa nếu cần. Tạo hoặc xóa vai trò nằm ở mục Vai trò.</p>
+              </div>
+              <button id="admin-learning-export" type="button" aria-describedby="admin-learning-export-help"
+                class="neo-btn rounded-xl px-4 py-3 inline-flex items-center justify-center gap-2 shrink-0 font-bold text-sm bg-[#fff9c4] disabled:opacity-60 disabled:cursor-wait focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#2d5da1]">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">download</span>
+                <span data-export-label>Xuất dữ liệu học</span>
+              </button>
+            </div>
+            <p id="admin-learning-export-help" class="mt-4 text-xs text-[#5b403e] leading-relaxed">ZIP gồm các bảng CSV: tổng quan, lịch sử làm bài và chi tiết câu trả lời đã lưu trên máy chủ. Xuất toàn bộ người dùng ngoài admin, kể cả tài khoản khóa và chưa làm bài; không áp dụng bộ lọc.</p>
+            <p id="admin-learning-export-status" role="status" aria-live="polite" class="mt-2 text-sm text-[#5b403e] empty:hidden"></p>
           </div>
 
           <div class="bg-white border-[2.5px] border-[#2d2d2d] rounded-2xl p-4 md:p-6 sketch-shadow">
